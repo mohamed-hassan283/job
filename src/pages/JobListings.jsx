@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
-import { CATEGORIES, EMPLOYMENT_TYPES, INITIAL_JOBS } from "../data/jobsData";
+import { CATEGORIES, EMPLOYMENT_TYPES, INITIAL_JOBS } from "../data/JobsData.jsx";
 
 export default function JobListings() {
   const [searchParams] = useSearchParams();

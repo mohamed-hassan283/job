@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
-import { CATEGORIES } from "../data/jobsData";
+import { CATEGORIES } from "../data/JobsData.jsx";
 
 export default function Home() {
   const [q, setQ] = useState("");
