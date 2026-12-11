@@ -1,0 +1,79 @@
+@import "tailwindcss";
+
+.material-symbols-outlined,
+.material-symbols-rounded,
+.material-symbols-sharp,
+.material-icons {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  line-height: 1 !important;
+  box-sizing: content-box;
+  overflow: hidden;
+  white-space: nowrap;
+  direction: ltr;
+  vertical-align: middle;
+}
+
+:root {
+  --jc-primary: #005229;
+  --jc-on-primary: #ffffff;
+  --jc-secondary: #087a43;
+  --jc-on-secondary: #ffffff;
+  --jc-surface: #ffffff;
+  --jc-on-surface: #172b21;
+  --jc-surface-container-low: #f3fcf4;
+  --jc-surface-container: #eaf5ec;
+  --jc-on-surface-variant: #647067;
+  --jc-outline-variant: #dce8df;
+  --jc-success: #15803d;
+  --jc-on-success-container: #166534;
+  --jc-success-container: #dcfce7;
+  --jc-warning: #d97706;
+  --jc-warning-container: #fef3c7;
+  --jc-on-warning-container: #92400e;
+  --jc-error: #dc2626;
+  --jc-on-error-container: #991b1b;
+  --jc-error-container: #fee2e2;
+  --jc-info: #2563eb;
+  --jc-info-container: #eff6ff;
+  --jc-on-info-container: #1e40af;
+}
+
+body {
+  font-family: "Inter", sans-serif;
+  color: var(--jc-on-surface);
+  background-color: var(--jc-surface);
+  margin: 0;
+}
+
+h1, h2, h3, .font-headline, .font-display {
+  font-family: "Space Grotesk", sans-serif;
+}
+
+.bg-primary { background-color: var(--jc-primary); }
+.text-primary { color: var(--jc-primary); }
+.border-primary { border-color: var(--jc-primary); }
+.text-on-primary { color: var(--jc-on-primary); }
+.bg-secondary { background-color: var(--jc-secondary); }
+.text-on-secondary { color: var(--jc-on-secondary); }
+.bg-surface { background-color: var(--jc-surface); }
+.text-on-surface { color: var(--jc-on-surface); }
+.bg-surface-container-low { background-color: var(--jc-surface-container-low); }
+.bg-surface-container { background-color: var(--jc-surface-container); }
+.text-on-surface-variant { color: var(--jc-on-surface-variant); }
+.border-outline-variant { border-color: var(--jc-outline-variant); }
+.bg-success { background-color: var(--jc-success); }
+.bg-success-container { background-color: var(--jc-success-container); }
+.text-on-success-container { color: var(--jc-on-success-container); }
+.bg-warning { background-color: var(--jc-warning); }
+.bg-warning-container { background-color: var(--jc-warning-container); }
+.text-on-warning-container { color: var(--jc-on-warning-container); }
+.bg-error { background-color: var(--jc-error); }
+.text-error { color: var(--jc-error); }
+.border-error { border-color: var(--jc-error); }
+.bg-error-container { background-color: var(--jc-error-container); }
+.text-on-error-container { color: var(--jc-on-error-container); }
+.bg-info { background-color: var(--jc-info); }
+.bg-info-container { background-color: var(--jc-info-container); }
+.text-on-info-container { color: var(--jc-on-info-container); }
