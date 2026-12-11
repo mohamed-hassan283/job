@@ -32,28 +32,38 @@ export function AuthProvider({ children }) {
         setLoading(true);
         setError(null);
 
+        // Check if user is logged in
+        if (!firebaseUser) {
+          setUser(null);
+          setUserData(null);
+          setLoading(false);
+          return;
+        }
+
         try {
-          if (firebaseUser) {
-            // Get the user's Firestore profile
-            const userRef = doc(db, "users", firebaseUser.uid);
-            const userSnapshot = await getDoc(userRef);
+          // Get user profile from Firestore
+          const userRef = doc(
+            db,
+            "users",
+            firebaseUser.uid
+          );
 
-            if (!active) return;
+          const userSnapshot = await getDoc(userRef);
 
-            setUser(firebaseUser);
+          if (!active) return;
 
-            if (userSnapshot.exists()) {
-              setUserData(userSnapshot.data());
-            } else {
-              setUserData(null);
-              setError("User profile not found in Firestore.");
-            }
+          // Store authenticated user
+          setUser(firebaseUser);
+
+          if (userSnapshot.exists()) {
+            setUserData(userSnapshot.data());
           } else {
-            setUser(null);
             setUserData(null);
+            setError("User profile not found in Firestore.");
           }
+
         } catch (err) {
-          console.error("AuthContext error:", err);
+          console.error("Authentication error:", err);
 
           if (active) {
             setUser(firebaseUser);
@@ -68,12 +78,15 @@ export function AuthProvider({ children }) {
       }
     );
 
+    // Cleanup listener
     return () => {
       active = false;
       unsubscribe();
     };
+
   }, []);
 
+  // Values shared with the application
   const value = {
     user,
     userData,
@@ -90,7 +103,7 @@ export function AuthProvider({ children }) {
   );
 }
 
-// Custom authentication hook
+// Custom hook
 export function useAuth() {
   const context = useContext(AuthContext);
 
