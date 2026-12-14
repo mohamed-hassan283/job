@@ -7,63 +7,64 @@ import JobDetails from "./pages/JobDetails";
 import JobSeekerDashboard from "./pages/JobSeekerDashboard";
 import EmployerDashboard from "./pages/EmployerDashboard";
 import AICareerHelper from "./pages/AICareerHelper";
-import LoginRegistration from "./pages/LoginRegistration";
-import ProfileSettings from "./pages/ProfileSettings";
+import Login from "./pages/Login";
+import Register from "./pages/Register";
 
 import ProtectedRoute from "./components/ProtectedRoute";
 
-export default function App() {
+function App() {
   return (
     <Routes>
-      {/* Public Routes */}
+      {/* Public pages */}
       <Route path="/" element={<Home />} />
+
       <Route path="/jobs" element={<JobListings />} />
+
       <Route path="/jobs/:id" element={<JobDetails />} />
-      <Route path="/job-details" element={<JobDetails />} />
-      <Route path="/auth" element={<LoginRegistration />} />
 
-      {/* Protected Job Seeker Routes */}
+      <Route path="/login" element={<Login />} />
+
+      <Route path="/register" element={<Register />} />
+
+      {/* Pages requiring login */}
+      <Route element={<ProtectedRoute />}>
+        <Route
+          path="/ai-career-helper"
+          element={<AICareerHelper />}
+        />
+      </Route>
+
+      {/* Job Seeker pages */}
       <Route
-        path="/dashboard"
         element={
-          <ProtectedRoute allowedRoles={["jobSeeker"]}>
-            <JobSeekerDashboard />
-          </ProtectedRoute>
+          <ProtectedRoute allowedRoles={["jobseeker"]} />
         }
-      />
+      >
+        <Route
+          path="/job-seeker-dashboard"
+          element={<JobSeekerDashboard />}
+        />
+      </Route>
 
-      {/* Protected Employer Routes */}
+      {/* Employer pages */}
       <Route
-        path="/employer"
         element={
-          <ProtectedRoute allowedRoles={["employer"]}>
-            <EmployerDashboard />
-          </ProtectedRoute>
+          <ProtectedRoute allowedRoles={["employer"]} />
         }
-      />
+      >
+        <Route
+          path="/employer-dashboard"
+          element={<EmployerDashboard />}
+        />
+      </Route>
 
-      {/* Protected AI Helper */}
+      {/* Unknown routes */}
       <Route
-        path="/ai-helper"
-        element={
-          <ProtectedRoute>
-            <AICareerHelper />
-          </ProtectedRoute>
-        }
+        path="*"
+        element={<Navigate to="/" replace />}
       />
-
-      {/* Protected Profile */}
-      <Route
-        path="/profile"
-        element={
-          <ProtectedRoute>
-            <ProfileSettings />
-          </ProtectedRoute>
-        }
-      />
-
-      {/* Unknown Routes */}
-      <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>
   );
 }
+
+export default App;

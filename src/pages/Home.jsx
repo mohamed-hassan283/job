@@ -101,7 +101,7 @@ export default function Home() {
               <div className="lg:col-span-5">
                 <div className="rounded-2xl overflow-hidden border border-outline-variant bg-surface shadow-sm">
                   <img
-                    src="https://lh3.googleusercontent.com/aida/ALJJyrC9jM5gy8NXXMKBk4sm6dvTXT69B6Yo59EFU0GkVjCPGpZRvZdFh1KrWLxVznmHOeXkZ95ySny3w953FdPyfXmYsuNhyxzOFi2-v0psVWgLXhAPlU94ym1cuMhFxBAjF738-E1PPPSGMbGsxNwQbnnA7TcFTyn29DmI4pFva_24GlS_ohQ6P9AkcEofMKw1--oejIk6LY_otp1Oz1Toyl7Mnp2raUsaVoyaRFdr15lySmgUy07igFxxK_T_JaCztg"
+                    src="src/assets/annie-spratt-QckxruozjRg-unsplash.jpg"
                     alt="Young Kenyan graduates collaborating on laptops in a Nairobi office"
                     className="w-full h-72 sm:h-80 lg:h-96 object-cover"
                   />

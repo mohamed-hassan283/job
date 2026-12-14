@@ -202,7 +202,7 @@ export default function EmployerDashboard() {
                         {v.status === "Active" && (
                           <button
                             type="button"
-                            onClick={() => closeVacancy(v.id)}
+                            onClick={() => openVacancy(v.id)}
                             className="px-3 py-1.5 rounded border border-outline-variant text-on-surface-variant hover:border-error hover:text-error text-xs font-semibold"
                           >
                             Close
